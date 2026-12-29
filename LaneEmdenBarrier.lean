@@ -38,7 +38,11 @@ theorem barrier_hasDerivAt (q : ℝ) :
       unfold B
       norm_num <;> ring
     rw [he]
-    simpa [K, Pi.add_apply, Pi.mul_apply, Pi.pow_apply] using! hraw
+    have hfun : K = ((fun x : ℝ => 7*x)*(((fun _ : ℝ => (1/4:ℝ)) + fun x => x/5) + fun x => x^2/5)) := by
+      funext x
+      simp [K, Pi.mul_apply, Pi.add_apply]
+    rw [hfun]
+    simpa using! hraw
   have he : -7*B q*barrier q = 2*(Real.exp (-K q)*(-(7*B q))) := by
     unfold barrier
     ring
@@ -201,7 +205,7 @@ theorem G8_large {q : ℝ} (ha : 11/30 ≤ q) (hb : q ≤ 1/2) : G 8 q < 0 := by
   have hc := C1_large_pos ha hb
   have h := mul_le_mul_of_nonneg_right (exp_neg_upper hk) hc.le
   have hn : C0 q+2*(1/(1+K q))*C1 q < 0 := by
-    apply (mul_lt_mul_iff_right₀ hd).1
+    apply (mul_lt_mul_iff_left₀ hd).1
     have he : (C0 q+2*(1/(1+K q))*C1 q)*(1+K q) =
         (1+K q)*C0 q+2*C1 q := by
       field_simp [ne_of_gt hd]
