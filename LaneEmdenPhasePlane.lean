@@ -79,12 +79,12 @@ theorem F_hasDerivAt {q z : ℝ → ℝ} {t p : ℝ}
     (hq : HasDerivAt q (Q (q t) (z t)) t)
     (hz : HasDerivAt z (Z p (q t) (z t)) t) :
     HasDerivAt (fun x => F (q x) (z x)) (Fdot p (q t) (z t)) t := by
-  have hd := ((hq.pow 2).sub hq).add hz
+  have hd := HasDerivAt.add (HasDerivAt.sub (HasDerivAt.pow hq 2) hq) hz
   have he : Fdot p (q t) (z t) = (2 : ℝ) * q t ^ (2 - 1 : ℕ) * Q (q t) (z t) - Q (q t) (z t) + Z p (q t) (z t) := by
     unfold Fdot
     norm_num <;> ring
   rw [he]
-  exact hd
+  simpa [F] using hd
 
 end LaneEmdenRobin
 
