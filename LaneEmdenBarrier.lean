@@ -32,12 +32,18 @@ theorem barrier_hasDerivAt (q : ℝ) :
     HasDerivAt barrier (-7*B q*barrier q) q := by
   have hid := hasDerivAt_id' q
   have hk : HasDerivAt K (7*B q) q := by
-    unfold K B
-    have hpoly := ((hasDerivAt_const q (1/4 : ℝ)).add (hid.div_const 5)).add
-      ((hid.pow 2).div_const 5)
-    convert (hid.const_mul 7).mul hpoly using 1 <;> ring
-  unfold barrier
-  convert (hk.neg.exp.const_mul 2) using 1 <;> ring
+    have hpoly := HasDerivAt.add (HasDerivAt.add (hasDerivAt_const q (1/4 : ℝ)) (HasDerivAt.div_const hid 5)) (HasDerivAt.div_const (HasDerivAt.pow hid 2) 5)
+    have hraw := HasDerivAt.mul (HasDerivAt.const_mul 7 hid) hpoly
+    have he : 7*B q = 7*1*(1/4+q/5+q^2/5)+(7*q)*(0+1/5+((2:ℝ)*q^(2-1:ℕ)*1)/5) := by
+      unfold B
+      norm_num <;> ring
+    rw [he]
+    simpa [K, Pi.add_apply, Pi.mul_apply, Pi.pow_apply] using! hraw
+  have he : -7*B q*barrier q = 2*(Real.exp (-K q)*(-(7*B q))) := by
+    unfold barrier
+    ring
+  rw [he]
+  simpa [barrier, Pi.neg_apply] using! (HasDerivAt.const_mul 2 (HasDerivAt.exp (HasDerivAt.neg hk)))
 
 theorem G8_identity (q : ℝ) : G 8 q = C0 q + 2*Real.exp (-K q)*C1 q := by
   unfold G barrier C0 C1
@@ -195,7 +201,7 @@ theorem G8_large {q : ℝ} (ha : 11/30 ≤ q) (hb : q ≤ 1/2) : G 8 q < 0 := by
   have hc := C1_large_pos ha hb
   have h := mul_le_mul_of_nonneg_right (exp_neg_upper hk) hc.le
   have hn : C0 q+2*(1/(1+K q))*C1 q < 0 := by
-    apply (mul_lt_mul_right hd).1
+    apply (mul_lt_mul_iff_right₀ hd).1
     have he : (C0 q+2*(1/(1+K q))*C1 q)*(1+K q) =
         (1+K q)*C0 q+2*C1 q := by
       field_simp [ne_of_gt hd]
