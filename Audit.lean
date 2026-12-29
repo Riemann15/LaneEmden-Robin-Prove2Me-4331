@@ -1,0 +1,34 @@
+import LaneEmdenCrossings
+
+#print axioms LaneEmdenRobin.q_velocity_pos
+#print axioms LaneEmdenRobin.zero_locus
+#print axioms LaneEmdenRobin.zero_locus_interval
+#print axioms LaneEmdenRobin.Fdot_on_zero
+#print axioms LaneEmdenRobin.Fdot_midpoint_negative
+#print axioms LaneEmdenRobin.ratio_velocity
+#print axioms LaneEmdenRobin.ratio_q_derivative
+#print axioms LaneEmdenRobin.boundary_residual
+#print axioms LaneEmdenRobin.F_hasDerivAt
+#print axioms LaneEmdenRobin.K_nonneg
+#print axioms LaneEmdenRobin.barrier_pos
+#print axioms LaneEmdenRobin.barrier_hasDerivAt
+#print axioms LaneEmdenRobin.G8_identity
+#print axioms LaneEmdenRobin.G_mono_exponent
+#print axioms LaneEmdenRobin.C1_small_neg
+#print axioms LaneEmdenRobin.P_positive
+#print axioms LaneEmdenRobin.C0_middle_neg
+#print axioms LaneEmdenRobin.C0_C1_middle_neg
+#print axioms LaneEmdenRobin.C1_large_pos
+#print axioms LaneEmdenRobin.upper_numerator_neg
+#print axioms LaneEmdenRobin.exp_neg_lower
+#print axioms LaneEmdenRobin.exp_neg_upper
+#print axioms LaneEmdenRobin.G8_small
+#print axioms LaneEmdenRobin.G8_middle
+#print axioms LaneEmdenRobin.G8_large
+#print axioms LaneEmdenRobin.residual_negative
+#print axioms LaneEmdenRobin.barrier_half_lt
+#print axioms LaneEmdenRobin.contact_velocity_lt
+#print axioms LaneEmdenRobin.ratio_le_barrier
+#print axioms LaneEmdenRobin.midpoint_negative_of_ratio_ode
+#print axioms LaneEmdenRobin.two_zeros_of_signs
+#print axioms LaneEmdenRobin.phase_plane_two_crossings

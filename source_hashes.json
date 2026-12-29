@@ -1,0 +1,10 @@
+{
+  "LaneEmdenPhasePlane.lean": "d803e7bb5e6582b54ec07e2d5f0caa0749b5d39e7ed940f1598f166dd2be97ee",
+  "LaneEmdenBarrier.lean": "1cfd40f8fdc93ee18e8f4b6785236d5a0fab4ab8ddf039095bfc869d84d43c07",
+  "LaneEmdenCrossings.lean": "f28844ed39660b7828e76898d5d8338382aa1db105b8933d893cf41f03750b1f",
+  "Audit.lean": "0686ac48af3b36b36edb23ccb8237c04948774c5fd5c8372611c336b23439ce8",
+  "theorems.json": "1c2294ddb823b76b0d7848e51896042caf04ad57cda73251536c9883740cccc1",
+  "lakefile.toml": "fe7dd2f8116c72acd96da06129296a1d0b03306a0c21421d8810801f3d49b310",
+  "lake-manifest.json": "f2362a534f228b52d5a9a1a348d13b536651d4bc4f97d0faeaf6576c3ad67a4c",
+  "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+}
