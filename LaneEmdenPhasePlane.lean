@@ -85,7 +85,7 @@ theorem F_hasDerivAt {q z : ℝ → ℝ} {t p : ℝ}
     unfold Fdot
     norm_num <;> ring
   rw [he]
-  simpa [F] using hd
+  simpa [F, Pi.add_apply, Pi.sub_apply, Pi.pow_apply] using! hd
 
 end LaneEmdenRobin
 
