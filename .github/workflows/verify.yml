@@ -22,10 +22,18 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compile and audit all phase-plane theorems
         run: python3 -X utf8 verify.py
+      - name: Validate separate theorem proofs and original types
+        run: lake env python3 -X utf8 prepare_lane_split.py --validate
       - name: Save verification log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lane-emden-verification
-          path: verification.txt
+          name: lane-emden-split-verification
+          path: |
+            verification.txt
+            lane_split_verification.txt
+            lane_split/plan.json
+            lane_split/original_types.json
+            lane_split/split_types.json
+            lane_split/solution_types.json
           if-no-files-found: warn

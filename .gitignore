@@ -3,3 +3,6 @@ __pycache__/
 *.olean
 *.ilean
 verification.txt
+lane_split/
+lane_split_verification.txt
+AuditOriginalLaneTypes.lean
